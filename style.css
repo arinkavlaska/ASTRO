@@ -1,0 +1,1822 @@
+/* БЛОК 1. ЦВЕТОВАЯ ПАЛИТРА И ПЕРЕМЕННЫЕ САЙТА */
+
+:root {
+    --space: #050518;
+    --space-2: #0b0929;
+    --space-3: #111044;
+    --ink: #f4f4ff;
+    --muted: #aaa9d0;
+    --cyan: #21f1eb;
+    --cyan-soft: #7bdcf1;
+    --fuchsia: #ff1ba9;
+    --violet: #9b5cff;
+    --line: rgba(129,112,255,.3);
+    --glass: rgba(16,13,52,.72);
+    --max: 1220px;
+    --shadow-neon: 0 0 18px rgba(33,241,235,.28), 0 0 45px rgba(255,27,169,.14);
+}
+
+
+/* БЛОК 2. БАЗОВЫЕ НАСТРОЙКИ ВСЕХ ЭЛЕМЕНТОВ */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* БЛОК 3. ОБЩИЙ ФОН САЙТА И ОСНОВНОЙ ШРИФТ */
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 82% 12%, rgba(91,30,170,.28), transparent 28rem),
+        radial-gradient(circle at 15% 55%, rgba(18,105,164,.12), transparent 24rem),
+        var(--space);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow-x: hidden;
+}
+
+
+/* БЛОК 4. ДЕКОРАТИВНЫЙ ЗВЁЗДНЫЙ ФОН */
+
+body:before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .42;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.72) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(67,238,255,.65) 0 1px, transparent 1.4px);
+    background-size: 117px 139px, 193px 171px;
+    background-position: 20px 30px, 70px 90px;
+    mask-image: linear-gradient(to bottom, #000, transparent 80%);
+}
+
+
+/* БЛОК 5. ОБЩИЕ ПРАВИЛА ДЛЯ ССЫЛОК, КНОПОК И ПОЛЕЙ */
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* БЛОК 6. ВЫДЕЛЕНИЕ ЭЛЕМЕНТОВ ПРИ ПЕРЕМЕЩЕНИИ С КЛАВИАТУРЫ */
+
+:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+
+/* БЛОК 7. ОБЩИЙ КОНТЕЙНЕР ДЛЯ СОДЕРЖИМОГО СТРАНИЦ */
+
+.shell {
+    width: min(calc(100% - 48px), var(--max));
+    margin: 0 auto;
+}
+
+
+/* ==========================================================
+   ОБЩИЕ ЭЛЕМЕНТЫ САЙТА — ШАПКА И НАВИГАЦИЯ
+   ========================================================== */
+
+
+/* БЛОК 1. ФОН И ПОЛОЖЕНИЕ ШАПКИ САЙТА */
+
+.site-header {
+    position: fixed;
+    z-index: 20;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(4,4,19,.72);
+    border-bottom: 1px solid rgba(110,94,255,.18);
+    backdrop-filter: blur(18px);
+}
+
+
+/* БЛОК 2. РАСПОЛОЖЕНИЕ ЛОГОТИПА И ПУНКТОВ МЕНЮ */
+
+.nav {
+    width: min(calc(100% - 48px), var(--max));
+    margin: auto;
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+
+/* БЛОК 3. ЛОГОТИП ASTRO И ЕГО ИЗОБРАЖЕНИЕ */
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: .2em;
+    font-size: .96rem;
+    font-weight: 900;
+}
+
+.brand img {
+    width: 39px;
+    height: 39px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.brand-name {
+    background: linear-gradient(90deg, #fff, var(--cyan), var(--fuchsia));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+}
+
+
+/* БЛОК 4. КНОПКА ОТКРЫТИЯ МОБИЛЬНОГО МЕНЮ */
+
+.menu-toggle {
+    display: none;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: rgba(17,16,68,.65);
+    padding: 10px 12px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: border-color .25s ease;
+}
+
+.menu-toggle:hover {
+    border-color: var(--cyan);
+}
+
+.menu-toggle svg {
+    width: 21px;
+    height: 21px;
+    display: block;
+}
+
+
+/* БЛОК 5. ПУНКТЫ НАВИГАЦИОННОГО МЕНЮ */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    color: #cbc9e8;
+    font-size: .85rem;
+}
+
+.nav-links a {
+    position: relative;
+    padding: 11px 0;
+    transition: color .25s ease, text-shadow .25s ease;
+}
+
+
+/* Подчёркивание пунктов меню */
+
+.nav-links a:after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    left: 0;
+    right: 100%;
+    bottom: 3px;
+    background: linear-gradient(90deg, var(--cyan), var(--fuchsia));
+    box-shadow: 0 0 12px var(--cyan);
+    transition: right .25s ease;
+}
+
+
+/* Свечение активного пункта и пункта под курсором */
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--cyan);
+    text-shadow: 0 0 12px rgba(33,241,235,.65);
+}
+
+.nav-links a:hover:after,
+.nav-links a.active:after {
+    right: 0;
+    box-shadow: 0 0 12px var(--cyan);
+}
+
+
+/* ==========================================================
+   ОБЩИЕ НАСТРОЙКИ СТРАНИЦ И ТЕКСТА
+   ========================================================== */
+
+
+/* БЛОК 1. ОТОБРАЖЕНИЕ И ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ */
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding-top: 82px;
+}
+
+.page.active {
+    display: block;
+}
+
+
+/* БЛОК 2. ОБЩИЕ ОТСТУПЫ СЕКЦИЙ */
+
+.section {
+    padding: 110px 0;
+    position: relative;
+}
+
+.section.compact {
+    padding: 82px 0;
+}
+
+
+/* БЛОК 3. НЕБОЛЬШИЕ НАДПИСИ НАД ЗАГОЛОВКАМИ */
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    font-size: .72rem;
+    font-weight: 800;
+}
+
+.eyebrow:before {
+    content: "";
+    width: 36px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--fuchsia), var(--cyan));
+    box-shadow: 0 0 12px var(--cyan);
+}
+
+
+/* БЛОК 4. ОБЩИЕ НАСТРОЙКИ ЗАГОЛОВКОВ И АБЗАЦЕВ */
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+    letter-spacing: -.045em;
+}
+
+h1 {
+    max-width: 780px;
+    margin-bottom: 26px;
+    font-size: clamp(3.1rem, 7vw, 6.6rem);
+    line-height: .93;
+}
+
+h2 {
+    max-width: 760px;
+    margin-bottom: 18px;
+    font-size: clamp(2.2rem, 4.4vw, 4.5rem);
+    line-height: .98;
+}
+
+h3 {
+    font-size: 1.35rem;
+    line-height: 1.08;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.75;
+}
+
+
+/* БЛОК 5. ГРАДИЕНТНЫЙ ЦВЕТ ЗАГОЛОВКОВ */
+
+.gradient-text {
+    background: linear-gradient(100deg, #fff 4%, #b6eaff 36%, var(--cyan) 55%, #ff8bdd 86%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+
+/* БЛОК 6. ОБЩЕЕ ОФОРМЛЕНИЕ ЗАГОЛОВКОВ СЕКЦИЙ */
+
+.section-heading {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: end;
+    gap: 45px;
+    margin-bottom: 46px;
+}
+
+.section-heading p {
+    max-width: 520px;
+    margin-bottom: 5px;
+}
+
+
+/* БЛОК 7. ОБЩИЙ ВИД КНОПОК САЙТА */
+
+.btn {
+    position: relative;
+    isolation: isolate;   /* ← вот эта строка */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 0 23px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+    font-weight: 850;
+    font-size: .72rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    transition: transform .25s ease, filter .25s ease;
+}
+
+
+
+/* Рамка основной кнопки (цвет рамки — фон нижнего слоя) */
+
+.btn:not(.secondary)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(255,255,255,.25);
+    clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+    transition: background .25s ease;
+}
+
+
+/* Заливка основной кнопки (отступ 1px = толщина рамки) */
+
+.btn:not(.secondary)::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    background: linear-gradient(100deg, rgba(255,27,169,.95), rgba(117,74,255,.96) 55%, rgba(33,241,235,.94));
+    clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+    box-shadow: inset 0 0 26px rgba(155,92,255,.15);
+}
+
+
+/* Наведение на основную кнопку: лёгкое свечение */
+
+.btn:not(.secondary):hover {
+    transform: translateY(-6px);
+    filter: drop-shadow(0 0 8px rgba(33,241,235,.8));
+}
+
+.btn:not(.secondary):hover::before {
+    background: var(--space);
+}
+
+
+/* Второстепенный вариант кнопки — классический вид, без свечения */
+
+.btn.secondary {
+    border: 1px solid rgba(33,241,235,.65);
+    background: rgba(19,16,64,.72);
+    clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+}
+
+.btn.secondary:hover {
+    transform: translateY(-6px);
+    border-color: var(--cyan);
+}
+
+
+/* Уменьшенный вариант кнопки для карточек */
+
+.btn.small {
+    min-height: 39px;
+    padding: 0 15px;
+    font-size: .63rem;
+}
+
+
+
+/* ==========================================================
+   СТРАНИЦА 1 — ГЛАВНАЯ
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   БЛОК 1. ПЕРВЫЙ ЭКРАН ГЛАВНОЙ СТРАНИЦЫ
+   Фоновая картинка, затемнение, заголовок, тексты,
+   кнопка «Начать путешествие» и декоративная орбита
+   ---------------------------------------------------------- */
+
+
+/* Фоновое изображение первого экрана и затемнение */
+
+.hero {
+    min-height: calc(100vh - 82px);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(3,3,17,.76) 0%, rgba(4,3,22,.64) 31%, rgba(4,3,17,.12) 72%, rgba(4,3,17,.1)),
+        url("assets/images/hero.jpg") center/cover;
+}
+
+
+/* Затемнение в нижней части фонового изображения */
+
+.hero:after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 180px;
+    background: linear-gradient(transparent, var(--space));
+}
+
+
+/* Расположение содержимого первого экрана */
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 100px 0 145px;
+}
+
+
+/* Главный заголовок первого экрана */
+
+.hero h1 {
+    text-shadow: none;
+}
+
+
+/* Дополнительная надпись под заголовком */
+
+.hero-note {
+    max-width: 540px;
+    margin-bottom: 23px;
+    color: cyan;
+    font-size: .9rem;
+    letter-spacing: .03em;
+}
+
+
+/* Основное описание под заголовком */
+
+.hero-copy {
+    max-width: 580px;
+    color: #efb6ff;
+    font-size: 1.1rem;
+}
+
+
+/* Декоративная орбита на фоне первого экрана */
+
+.hero-orbit {
+    position: absolute;
+    right: 10%;
+    bottom: 18%;
+    z-index: 1;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(33,241,235,.32);
+    border-radius: 50%;
+    transform: rotate(-25deg);
+    box-shadow: 0 0 30px rgba(33,241,235,.17);
+}
+
+.hero-orbit:after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    right: 22px;
+    width: 14px;
+    height: 14px;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 12px 4px rgba(33,241,235,.8);
+}
+
+
+/* ----------------------------------------------------------
+   БЛОК 2. О ПРОЕКТЕ
+   Картинка туманности, заголовок, текст, информационная
+   панель ASTRO / 01 и кнопка перехода к исследованиям
+   ---------------------------------------------------------- */
+
+
+/* Расположение изображения и текстовой части */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.08fr .92fr;
+    gap: 58px;
+    align-items: center;
+}
+
+
+/* Фоновая картинка туманности */
+
+.about-art {
+    min-height: 470px;
+    position: relative;
+    background:
+        linear-gradient(90deg, rgba(6,5,27,.08), rgba(6,5,27,.08)),
+        url("assets/images/hero.jpg") 73% center/cover;
+    border: 1px solid rgba(33,241,235,.35);
+    box-shadow: var(--shadow-neon);
+    overflow: hidden;
+}
+
+
+/* Декоративные линии в углу изображения */
+
+.about-art:before,
+.about-art:after {
+    content: "";
+    position: absolute;
+    background: var(--cyan);
+    box-shadow: 0 0 13px var(--cyan);
+}
+
+.about-art:before {
+    width: 85px;
+    height: 1px;
+    top: 22px;
+    left: 22px;
+}
+
+.about-art:after {
+    width: 1px;
+    height: 85px;
+    top: 22px;
+    left: 22px;
+}
+
+
+/* Информационная панель ASTRO / 01 поверх изображения */
+
+.signal-panel {
+    position: absolute;
+    right: 22px;
+    bottom: 22px;
+    max-width: 235px;
+    padding: 18px;
+    background: rgba(6,5,28,.75);
+    border: 1px solid rgba(255,27,169,.5);
+    box-shadow: 0 0 25px rgba(255,27,169,.24);
+    backdrop-filter: blur(8px);
+}
+
+
+/* Заголовок панели ASTRO / 01 */
+
+.signal-panel strong {
+    display: block;
+    color: var(--cyan);
+    font-size: 1.65rem;
+    margin-bottom: 6px;
+}
+
+
+/* Текст информационной панели */
+
+.signal-panel span {
+    color: #d2cbec;
+    font-size: .76rem;
+    line-height: 1.4;
+}
+
+
+/* ----------------------------------------------------------
+   БЛОК 3. МАСШТАБ СИГНАЛА
+   Заголовок, описание и четыре карточки с астрономическими
+   числами и фактами о Вселенной
+   ---------------------------------------------------------- */
+
+
+/* Сетка из четырёх информационных карточек */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+
+/* Внешний вид одной карточки с числом */
+
+.stat {
+    position: relative;
+    padding: 30px 24px;
+    min-height: 235px;
+    background: linear-gradient(145deg, rgba(28,21,76,.85), rgba(6,6,27,.84));
+    border: 1px solid rgba(115,98,255,.34);
+    overflow: hidden;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+
+/* Изменение карточки при наведении */
+
+.stat:hover {
+    transform: translateY(-6px);
+    border-color: var(--cyan);
+    box-shadow: 0 0 28px rgba(33,241,235,.2), inset 0 0 26px rgba(155,92,255,.1);
+}
+
+
+/* Декоративное цветное пятно в углу карточки */
+
+.stat:before {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    right: -24px;
+    top: -30px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,27,169,.45), rgba(255,27,169,0) 68%);
+}
+
+
+/* Номер и категория показателя */
+
+.stat-index {
+    color: var(--cyan);
+    font-size: .72rem;
+    letter-spacing: .16em;
+}
+
+
+/* Крупное числовое значение в карточке */
+
+.stat strong {
+    display: block;
+    position: relative;
+    margin: 34px 0 12px;
+    color: #fff;
+    font-size: clamp(1.65rem, 2.7vw, 2.65rem);
+    line-height: .95;
+    text-shadow: 0 0 16px rgba(33,241,235,.75);
+}
+
+
+/* Пояснение к числовому значению */
+
+.stat span {
+    color: var(--muted);
+    font-size: .85rem;
+    line-height: 1.45;
+}
+
+
+/* ----------------------------------------------------------
+   БЛОК 4. ПУЛЬС НАБЛЮДЕНИЙ
+   Заголовок, описание и три карточки открытий.
+   Каждая карточка имеет собственное фоновое изображение,
+   заголовок и текст
+   ---------------------------------------------------------- */
+
+
+/* Фоновое оформление всей секции */
+
+.discoveries {
+    background: linear-gradient(180deg, transparent, rgba(30,12,80,.25), transparent);
+}
+
+
+/* Сетка из трёх карточек открытий */
+
+.news-grid {
+    display: grid;
+    grid-template-columns: 1.35fr .8fr .8fr;
+    gap: 17px;
+}
+
+
+/* Общий вид карточек и затемнение поверх изображений */
+
+.news-card {
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    position: relative;
+    overflow: hidden;
+    padding: 25px;
+    border: 1px solid rgba(155,92,255,.35);
+    background-size: cover;
+    background-position: center;
+    isolation: isolate;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.news-card:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg, rgba(4,3,18,.98), rgba(4,3,18,.1) 70%);
+}
+
+
+/* Эффект при наведении на карточку */
+
+.news-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 0 28px rgba(33,241,235,.42);
+}
+
+
+/* Карточка 1. Взгляд в раннюю Вселенную */
+
+.news-card.one {
+    background-image: url("assets/images/image-6.jpg");
+    background-position: center;
+}
+
+
+/* Карточка 2. Миры за пределами Солнечной системы */
+
+.news-card.two {
+    background-image: url("assets/images/image-7.jpg");
+    background-position: center;
+}
+
+
+/* Карточка 3. Тайны звёздной эволюции */
+
+.news-card.three {
+    background-image: url("assets/images/image-8.jpg");
+    background-position: center;
+}
+
+
+/* Заголовки карточек открытий */
+
+.news-card h3 {
+    margin-bottom: 10px;
+}
+
+
+/* Описания карточек открытий */
+
+.news-card p {
+    margin-bottom: 0;
+    font-size: .88rem;
+}
+
+
+/* ----------------------------------------------------------
+   БЛОК 5. СЛЕДУЮЩАЯ КООРДИНАТА
+   Фоновая картинка, заголовок и кнопка
+   «Исследовать Вселенную»
+   ---------------------------------------------------------- */
+
+
+/* Фоновое изображение, затемнение и рамка блока */
+
+.cta-band {
+    position: relative;
+    overflow: hidden;
+    padding: 74px 8%;
+    background:
+        linear-gradient(90deg, rgba(7,5,31,.92), rgba(16,11,60,.67)),
+        url("assets/images/hero.jpg") center/cover;
+    border: 1px solid rgba(33,241,235,.38);
+    box-shadow: 0 0 36px rgba(33,241,235,.16);
+}
+
+
+/* Заголовок внутри блока */
+
+.cta-band h2 {
+    max-width: 620px;
+    margin-bottom: 22px;
+}
+
+
+/* ----------------------------------------------------------
+   БЛОК 6. ЧАСТЫЕ ВОПРОСЫ
+   Заголовок, описание, список вопросов и раскрывающиеся
+   ответы
+   ---------------------------------------------------------- */
+
+
+/* Общая ширина и верхняя граница списка вопросов */
+
+.faq-list {
+    max-width: 900px;
+    margin: 0 auto;
+    border-top: 1px solid var(--line);
+}
+
+
+/* Отдельный вопрос с ответом */
+
+details {
+    border-bottom: 1px solid var(--line);
+    padding: 21px 0;
+}
+
+
+/* Текст вопроса и расположение значка */
+
+summary {
+    list-style: none;
+    cursor: pointer;
+    color: #fff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+
+/* Скрытие стандартного маркера раскрывающегося списка */
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+
+/* Значок плюса рядом с вопросом */
+
+summary:after {
+    content: "+";
+    color: var(--cyan);
+    font-size: 1.6rem;
+    font-weight: 300;
+    text-shadow: 0 0 12px var(--cyan);
+}
+
+
+/* Замена плюса на минус у открытого вопроса */
+
+details[open] summary:after {
+    content: "−";
+}
+
+
+/* Оформление текста ответа */
+
+details p {
+    max-width: 780px;
+    margin: 15px 0 0;
+    font-size: .93rem;
+}
+
+
+/* ==========================================================
+   СТРАНИЦА 2 — ОБЪЕКТЫ И ИССЛЕДОВАНИЯ
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   БЛОК 1. ПЕРВЫЙ ЭКРАН СТРАНИЦЫ
+   Фоновая картинка, заголовок и вводное описание
+   ---------------------------------------------------------- */
+
+
+/* Фоновое изображение и затемнение первого экрана */
+
+.inner-hero {
+    position: relative;
+    min-height: 540px;
+    display: flex;
+    align-items: end;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(4,3,20,.9), rgba(5,4,25,.38), rgba(5,3,20,.18)),
+        url("assets/images/image-2.jpg") center/cover;
+}
+
+
+/* Контейнер с текстом первого экрана */
+
+.inner-hero-content {
+    width: min(calc(100% - 48px), var(--max));
+    margin: 0 auto;
+    padding: 125px 0 82px;
+}
+
+
+/* Главный заголовок страницы */
+
+.inner-hero h1 {
+    max-width: 720px;
+}
+
+
+/* Вводный текст под заголовком */
+
+.inner-hero p {
+    max-width: 560px;
+    font-size: 1.05rem;
+    color: rgba(255,157,48);
+    
+}
+
+
+/* ----------------------------------------------------------
+   БЛОК 2. НЕИЗВЕДАННЫЕ МИРЫ
+   Заголовок раздела и поясняющий текст перед карточками
+   ---------------------------------------------------------- */
+
+
+/* Расположение заголовка и вводного текста */
+
+.object-intro {
+    display: grid;
+    grid-template-columns: .75fr 1.25fr;
+    gap: 70px;
+    align-items: start;
+}
+
+
+/* Оформление вводного текста */
+
+.object-intro > p {
+    max-width: 620px;
+    margin-top: 10px;
+}
+
+
+/* ----------------------------------------------------------
+   БЛОК 3. КАРТОЧКИ КОСМИЧЕСКИХ ОБЪЕКТОВ
+   Шесть карточек: чёрные дыры, экзопланеты, нейтронные
+   звёзды, галактики, туманности и квазары.
+   Здесь загружается общее изображение image-2.jpg,
+   разделённое на шесть частей
+   ---------------------------------------------------------- */
+
+
+/* Сетка для шести карточек */
+
+.objects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 48px;
+}
+
+
+/* Общий фон, размер и расположение содержимого карточек */
+
+.object-card {
+    min-height: 425px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    overflow: hidden;
+    padding: 24px;
+    border: 1px solid rgba(255,157,48,.75);
+    background-image: url("assets/images/image-2.jpg");
+    background-size: 300% 200%;
+    background-repeat: no-repeat;
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+
+/* Изображение карточки 1 — чёрные дыры */
+
+.object-card:nth-child(1) {
+    background-position: 0 0;
+}
+
+
+/* Изображение карточки 2 — экзопланеты */
+
+.object-card:nth-child(2) {
+    background-position: 50% 0;
+}
+
+
+/* Изображение карточки 3 — нейтронные звёзды */
+
+.object-card:nth-child(3) {
+    background-position: 100% 0;
+}
+
+
+/* Изображение карточки 4 — галактики */
+
+.object-card:nth-child(4) {
+    background-position: 0 100%;
+}
+
+
+/* Изображение карточки 5 — туманности */
+
+.object-card:nth-child(5) {
+    background-position: 50% 100%;
+}
+
+
+/* Изображение карточки 6 — квазары */
+
+.object-card:nth-child(6) {
+    background-position: 100% 100%;
+}
+
+
+/* Затемнение изображений карточек для читаемости текста */
+
+.object-card:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(3,3,17,.98) 2%, rgba(5,4,20,.58) 46%, rgba(3,3,17,.06));
+    z-index: 0;
+}
+
+
+/* Размещение текста и кнопок поверх фонового изображения */
+
+.object-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* Эффект при наведении на карточку */
+
+.object-card:hover {
+    transform: translateY(-7px);
+    border-color: #ff9d30;
+    box-shadow: 0 0 25px rgba(33,241,235,.28);
+}
+
+
+/* Заголовки карточек объектов */
+
+.object-card h3 {
+    margin-bottom: 11px;
+}
+
+
+/* Описания карточек объектов */
+
+.object-card p {
+    font-size: .85rem;
+    margin-bottom: 16px;
+}
+
+
+/* Список характеристик космического объекта */
+
+.object-facts {
+    margin: 0 0 19px;
+    padding-left: 17px;
+    color: #c9c6e7;
+    font-size: .76rem;
+    line-height: 1.65;
+}
+
+
+/* Цвет маркеров списка характеристик */
+
+.object-facts li::marker {
+    color: var(--cyan);
+}
+
+
+/* Оранжевая рамка второстепенной кнопки внутри карточки */
+
+.object-card .btn.secondary {
+    border-color: #ff9d30;
+}
+
+
+/* ----------------------------------------------------------
+   БЛОК 4. ПУТЬ К ЗВЁЗДАМ
+   Заголовок, описание и временная линия из пяти событий.
+   Для изображений событий используется image-3.jpg
+   ---------------------------------------------------------- */
+
+
+/* Фоновое оформление секции истории исследований */
+
+.timeline-section {
+    background: linear-gradient(180deg, rgba(18,11,58,.2), rgba(18,11,58,.62), rgba(18,11,58,.2));
+}
+
+
+/* Заголовок и вводное описание временной линии */
+
+.timeline-intro {
+    max-width: 600px;
+    margin-bottom: 46px;
+}
+
+
+/* Общая линия и расположение пяти событий */
+
+.timeline {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    border-top: 1px solid rgba(33,241,235,.42);
+    position: relative;
+}
+
+
+/* Отдельное событие временной линии */
+
+.timeline-item {
+    position: relative;
+    padding: 32px 18px 20px 0;
+    margin-right: 20px;
+}
+
+
+/* Круглая отметка на временной линии */
+
+.timeline-item:before {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    top: -6px;
+    left: 0;
+    background: var(--fuchsia);
+    box-shadow: 0 0 15px 4px rgba(255,27,169,.62);
+}
+
+
+/* Общие настройки изображений событий */
+
+.timeline-media {
+    height: 150px;
+    margin-bottom: 22px;
+    background-image: url("assets/images/image-3.jpg");
+    background-size: 260% 200%;
+    border: 1px solid rgba(155,92,255,.36);
+    box-shadow: inset 0 0 20px rgba(5,4,23,.3);
+}
+
+
+/* Изображение события 1 — программа «Аполлон» */
+
+.timeline-item:nth-child(1) .timeline-media {
+    background-position: 0 100%;
+}
+
+
+/* Изображение события 2 — миссии Voyager */
+
+.timeline-item:nth-child(2) .timeline-media {
+    background-position: 0 0;
+}
+
+
+/* Изображение события 3 — телескоп James Webb */
+
+.timeline-item:nth-child(3) .timeline-media {
+    background-position: 100% 0;
+}
+
+
+/* Изображение события 4 — исследование Марса */
+
+.timeline-item:nth-child(4) .timeline-media {
+    background-position: 100% 100%;
+}
+
+
+/* Изображение события 5 — Международная космическая станция */
+
+.timeline-item:nth-child(5) .timeline-media {
+    background-position: 48% 50%;
+}
+
+
+/* Заголовки событий */
+
+.timeline-item h3 {
+    font-size: 1.08rem;
+    margin-bottom: 11px;
+}
+
+
+/* Описания событий */
+
+.timeline-item p {
+    font-size: .78rem;
+    line-height: 1.55;
+}
+
+
+/* Отступ кнопки в карточке события */
+
+.timeline-item .btn {
+    margin-top: 8px;
+}
+
+
+/* ----------------------------------------------------------
+   БЛОК 5. ЗАВЕРШАЮЩИЙ ЭКРАН СТРАНИЦЫ
+   Фоновая картинка, заголовок, текст и кнопка регистрации
+   ---------------------------------------------------------- */
+
+
+/* Фоновое изображение и затемнение завершающего экрана */
+
+.ending {
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(3,3,17,.9), rgba(3,3,17,.27)),
+        url("assets/images/hero.jpg") 74% center/cover;
+}
+
+
+/* Ограничение ширины текста на завершающем экране */
+
+.ending-content {
+    max-width: 600px;
+}
+
+
+/* ==========================================================
+   СТРАНИЦА 3 — РЕГИСТРАЦИЯ
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   БЛОК 1. ПРИВЕТСТВИЕ И ОПИСАНИЕ
+   Фоновая картинка, заголовок, текст и дополнительная надпись
+   ---------------------------------------------------------- */
+
+
+/* Фоновое изображение страницы регистрации */
+
+.register-page {
+    min-height: calc(100vh - 82px);
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(4,3,20,.86), rgba(4,3,20,.45)),
+        url("assets/images/image-5.jpg") center/cover;
+}
+
+
+/* Общая сетка: текст слева, форма справа */
+
+.register-layout {
+    width: min(calc(100% - 48px), 1050px);
+    margin: auto;
+    padding: 100px 0;
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+
+/* Заголовок приветственной части */
+
+.register-copy h1 {
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+}
+
+
+/* Описание под заголовком */
+
+.register-copy p {
+    max-width: 430px;
+    font-size: 1.05rem;
+}
+
+
+/* Дополнительная надпись под описанием */
+
+.register-copy .micro {
+    margin-top: 44px;
+    color: var(--cyan);
+    font-size: .72rem;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+}
+
+
+/* ----------------------------------------------------------
+   БЛОК 2. ФОРМА РЕГИСТРАЦИИ
+   Панель формы, заголовок, поля ввода, подсказки,
+   сообщения об ошибках и результат регистрации
+   ---------------------------------------------------------- */
+
+
+/* Внешний вид всей панели формы */
+
+.form-panel {
+    padding: 38px;
+    background: rgba(12,9,43,.78);
+    border: 1px solid rgba(155,92,255,.55);
+    box-shadow: 0 0 22px rgba(155,92,255,.24), inset 0 0 40px rgba(33,241,235,.05);
+    backdrop-filter: blur(18px);
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+
+
+/* Заголовок формы */
+
+.form-panel h2 {
+    font-size: 2.2rem;
+    margin-bottom: 27px;
+}
+
+
+/* Отдельное поле ввода */
+
+.field {
+    margin-bottom: 18px;
+}
+
+
+/* Подписи над полями */
+
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #dddafa;
+    font-size: .78rem;
+    letter-spacing: .05em;
+}
+
+
+/* Поля для ввода имени, почты и пароля */
+
+.field input {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 16px;
+    color: #fff;
+    background: rgba(4,4,22,.72);
+    border: 1px solid rgba(127,111,255,.45);
+    border-radius: 0;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+
+/* Подсказки внутри пустых полей */
+
+.field input::placeholder {
+    color: #777598;
+}
+
+
+/* Вид поля при вводе данных */
+
+.field input:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 2px rgba(33,241,235,.12), 0 0 20px rgba(33,241,235,.28);
+}
+
+
+/* Красная рамка поля при ошибке */
+
+.field.invalid input {
+    border-color: #ff557b;
+    box-shadow: 0 0 16px rgba(255,85,123,.25);
+}
+
+
+/* Текст сообщения об ошибке */
+
+.field .error {
+    display: none;
+    margin-top: 6px;
+    color: #ff7394;
+    font-size: .72rem;
+}
+
+
+/* Показ сообщения об ошибке */
+
+.field.invalid .error {
+    display: block;
+}
+
+
+/* Сообщение о результате регистрации */
+
+.form-status {
+    display: none;
+    margin: 18px 0 0;
+    color: var(--cyan);
+    font-size: .82rem;
+    line-height: 1.5;
+}
+
+
+/* Отображение сообщения при успешной проверке формы */
+
+.form-status.success {
+    display: block;
+}
+
+.form-status.error {
+    display: block;
+    color: #ff7394;
+}
+/* Текст и ссылка для тех, у кого уже есть аккаунт */
+
+.login-note {
+    margin: 20px 0 0;
+    color: #a8a4c8;
+    font-size: .83rem;
+}
+
+.login-note a {
+    color: var(--cyan);
+}
+
+
+/* ==========================================================
+   ОБЩИЕ ЭЛЕМЕНТЫ САЙТА — ПОДВАЛ
+   ========================================================== */
+
+
+/* БЛОК 1. ФОН И ВЕРХНЯЯ ГРАНИЦА ПОДВАЛА */
+
+footer {
+    border-top: 1px solid rgba(110,94,255,.25);
+    padding: 28px 0;
+    background: rgba(3,3,17,.72);
+}
+
+
+/* БЛОК 2. РАСПОЛОЖЕНИЕ ЭЛЕМЕНТОВ ПОДВАЛА */
+
+.footer-inner {
+    width: min(calc(100% - 48px), var(--max));
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+
+/* БЛОК 3. СЛОГАН В ПОДВАЛЕ */
+
+.footer-inner p {
+    margin: 0;
+    font-size: .78rem;
+}
+
+
+/* БЛОК 4. НАЗВАНИЕ ASTRO И ГОД */
+
+.footer-mark {
+    color: #fff;
+    letter-spacing: .18em;
+    font-size: .8rem;
+    font-weight: 800;
+}
+
+.footer-mark span {
+    color: var(--cyan);
+}
+
+
+/* ==========================================================
+   АДАПТАЦИЯ САЙТА ДЛЯ ПЛАНШЕТОВ
+   Ширина экрана до 980px
+   ========================================================== */
+
+
+/* БЛОК 1. КАРТОЧКИ МАСШТАБА — ДВЕ КОЛОНКИ */
+
+@media (max-width: 980px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    /* БЛОК 2. СЕКЦИЯ «О ПРОЕКТЕ», ВСТУПЛЕНИЕ К ОБЪЕКТАМ
+       И СТРАНИЦА РЕГИСТРАЦИИ */
+
+    .about-grid,
+    .object-intro,
+    .register-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .about-art {
+        min-height: 380px;
+    }
+
+    .register-layout {
+        gap: 35px;
+    }
+
+
+    /* БЛОК 3. КАРТОЧКИ ОТКРЫТИЙ */
+
+    .news-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .news-card.one {
+        grid-column: span 2;
+        min-height: 330px;
+    }
+
+
+    /* БЛОК 4. КАРТОЧКИ КОСМИЧЕСКИХ ОБЪЕКТОВ */
+
+    .objects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    /* БЛОК 5. ВРЕМЕННАЯ ЛИНИЯ ИССЛЕДОВАНИЙ */
+
+    .timeline {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0 18px;
+    }
+
+    .timeline-item:last-child {
+        grid-column: span 2;
+    }
+}
+
+
+/* ==========================================================
+   АДАПТАЦИЯ САЙТА ДЛЯ ТЕЛЕФОНОВ
+   Ширина экрана до 700px
+   ========================================================== */
+
+
+@media (max-width: 700px) {
+
+
+    /* БЛОК 1. ОБЩИЕ ОТСТУПЫ И ШИРИНА КОНТЕНТА */
+
+    .shell,
+    .nav,
+    .inner-hero-content,
+    .footer-inner,
+    .register-layout {
+        width: min(calc(100% - 34px), var(--max));
+    }
+
+
+    /* БЛОК 2. ШАПКА И МОБИЛЬНОЕ МЕНЮ */
+
+    .site-header {
+        position: fixed;
+    }
+
+    .nav {
+        min-height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        padding: 14px 17px 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        background: rgba(5,5,24,.96);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 14px 4px;
+    }
+
+
+    /* БЛОК 3. ВЕРХНИЙ ОТСТУП СТРАНИЦ И СЕКЦИЙ */
+
+    .page {
+        padding-top: 70px;
+    }
+
+    .section {
+        padding: 76px 0;
+    }
+
+
+    /* БЛОК 4. ЗАГОЛОВКИ И ОПИСАНИЯ СЕКЦИЙ */
+
+    .section-heading {
+        display: block;
+        margin-bottom: 30px;
+    }
+
+    .section-heading p {
+        margin-top: 18px;
+    }
+
+
+    /* БЛОК 5. СТРАНИЦА 1 — ПЕРВЫЙ ЭКРАН */
+
+    .hero {
+        min-height: 700px;
+        background-position: 63% center;
+    }
+
+    .hero-content {
+        padding: 80px 0 105px;
+    }
+
+    h1 {
+        font-size: clamp(3rem, 15vw, 5rem);
+    }
+
+    h2 {
+        font-size: clamp(2.3rem, 12vw, 3.8rem);
+    }
+
+    .hero-copy {
+        font-size: .98rem;
+    }
+
+    .hero-orbit {
+        display: none;
+    }
+
+
+    /* БЛОК 6. СТРАНИЦА 1 — КАРТОЧКИ МАСШТАБА И ОТКРЫТИЙ
+       СТРАНИЦА 2 — КАРТОЧКИ КОСМИЧЕСКИХ ОБЪЕКТОВ */
+
+    .stats-grid,
+    .objects-grid,
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .news-card.one {
+        grid-column: auto;
+        min-height: 360px;
+    }
+
+    .stat {
+        min-height: 195px;
+    }
+
+    .about-art {
+        min-height: 300px;
+    }
+
+
+    /* БЛОК 7. СТРАНИЦА 1 — ПРИЗЫВ К ИССЛЕДОВАНИЮ */
+
+    .cta-band {
+        padding: 52px 24px;
+    }
+
+
+    /* БЛОК 8. СТРАНИЦА 2 — ПЕРВЫЙ ЭКРАН */
+
+    .inner-hero {
+        min-height: 570px;
+        background-position: 52% center;
+    }
+
+    .inner-hero-content {
+        padding: 100px 0 65px;
+    }
+
+
+    /* БЛОК 9. СТРАНИЦА 2 — КАРТОЧКИ КОСМИЧЕСКИХ ОБЪЕКТОВ */
+
+    .objects-grid {
+        gap: 14px;
+    }
+
+    .object-card {
+        min-height: 390px;
+    }
+
+
+    /* БЛОК 10. СТРАНИЦА 2 — ВРЕМЕННАЯ ЛИНИЯ */
+
+    .timeline {
+        display: block;
+        border-top: 0;
+        border-left: 1px solid rgba(33,241,235,.42);
+        margin-left: 7px;
+    }
+
+    .timeline-item,
+    .timeline-item:last-child {
+        display: block;
+        margin: 0 0 30px 25px;
+        padding: 0 0 6px;
+    }
+
+    .timeline-item:before {
+        top: 0;
+        left: -32px;
+    }
+
+    .timeline-media {
+        height: 175px;
+    }
+
+
+    /* БЛОК 11. СТРАНИЦА 2 — ЗАВЕРШАЮЩИЙ ЭКРАН */
+
+    .ending {
+        min-height: 420px;
+        background-position: 72% center;
+    }
+
+
+    /* БЛОК 12. СТРАНИЦА 3 — РЕГИСТРАЦИЯ */
+
+    .register-page {
+        align-items: flex-start;
+    }
+
+    .register-layout {
+        padding: 75px 0;
+    }
+
+    .form-panel {
+        padding: 26px 20px;
+    }
+
+
+    /* БЛОК 13. ОБЩИЙ ПОДВАЛ САЙТА */
+
+    .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+}
+
+
+/* ==========================================================
+   ДОСТУПНОСТЬ
+   Уменьшение анимации по настройкам пользователя
+   ========================================================== */
+
+
+/* БЛОК 1. ОТКЛЮЧЕНИЕ ДЛИТЕЛЬНЫХ АНИМАЦИЙ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *:before,
+    *:after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}

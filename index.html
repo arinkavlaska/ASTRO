@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- ОБЩИЕ НАСТРОЙКИ ДОКУМЕНТА -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Название и описание сайта для поисковых систем -->
+    <title>ASTRO — За пределами известного</title>
+    <meta name="description" content="ASTRO — визуальное путешествие по Вселенной, космическим объектам, открытиям и истории освоения космоса.">
+
+    <!-- Данные для отображения сайта при публикации ссылки -->
+    <meta property="og:title" content="ASTRO — За пределами известного">
+    <meta property="og:description" content="Открой мир далёких галактик, загадочных явлений и невероятных космических открытий.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ASTRO — За пределами известного">
+    <meta name="twitter:description" content="Открой мир далёких галактик, загадочных явлений и невероятных космических открытий.">
+
+    <!-- Подключение таблицы стилей -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Иконки сайта для вкладок браузера и мобильных устройств -->
+    <link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+    <link rel="manifest" href="favicon/site.webmanifest">
+</head>
+
+<body>
+
+    <!-- ================================================== -->
+    <!-- ОБЩИЙ ЭЛЕМЕНТ САЙТА — ШАПКА И НАВИГАЦИЯ -->
+    <!-- ================================================== -->
+
+    <header class="site-header">
+        <nav class="nav" aria-label="Основная навигация">
+
+            <!-- Логотип ASTRO и переход на главную страницу -->
+            <a class="brand" href="#home" data-route="home" aria-label="ASTRO — главная">
+                <img src="assets/images/image-4.jpg" alt="Знак ASTRO в виде планеты с орбитой">
+                <span class="brand-name">ASTRO</span>
+            </a>
+
+            <!-- Кнопка открытия меню на мобильных устройствах -->
+            <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16"></path>
+                </svg>
+            </button>
+
+            <!-- Основные ссылки для перехода между страницами -->
+            <div class="nav-links">
+                <a href="#home" data-route="home">Главная</a>
+                <a href="#research" data-route="research">Объекты и исследования</a>
+                <a href="#register" data-route="register">Регистрация</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ================================================== -->
+        <!-- СТРАНИЦА 1 — ГЛАВНАЯ -->
+        <!-- ================================================== -->
+
+        <section class="page active" id="home" aria-label="Главная страница">
+
+            <!-- БЛОК 1. ПЕРВЫЙ ЭКРАН ГЛАВНОЙ СТРАНИЦЫ -->
+            <!-- Фоновое изображение, главный заголовок и кнопка перехода к исследованиям -->
+
+            <section class="hero">
+                <div class="shell hero-content">
+
+                    <div class="eyebrow">
+                        Тайны звёзд зовут тебя
+                    </div>
+
+                    <h1 class="gradient-text">
+                        Где звёзды теряются вдали, там ждут неведомые миры
+                    </h1>
+
+                    <p class="hero-note">
+                        Открой миры, где нет конца — от первых галактик до будущих экспедиций.
+                    </p>
+
+                    <p class="hero-copy">
+                        Открой мир далёких галактик, загадочных явлений и невероятных космических открытий.
+                    </p>
+
+                    <a class="btn" href="#research" data-route="research" data-cta="hero-start">
+                        Начать путешествие <span aria-hidden="true">↗</span>
+                    </a>
+
+                </div>
+
+                <!-- Декоративная орбита на фоне первого экрана -->
+                <div class="hero-orbit" aria-hidden="true"></div>
+            </section>
+
+
+            <!-- БЛОК 2. О ПРОЕКТЕ -->
+            <!-- Изображение туманности, краткое описание ASTRO и переход к исследованиям -->
+
+            <section class="section" id="about">
+                <div class="shell about-grid">
+
+                    <!-- Изображение и информационная панель -->
+                    <div class="about-art" role="img" aria-label="Фрагмент яркой фиолетово-бирюзовой туманности">
+                        <div class="signal-panel">
+                            <strong>ASTRO / 01</strong>
+                            <span>Сигнал принят. Следующая точка маршрута — неизвестность.</span>
+                        </div>
+                    </div>
+
+                    <!-- Текстовое описание проекта -->
+                    <div>
+                        <div class="eyebrow">
+                            О проекте
+                        </div>
+
+                        <h2>
+                            Космос ближе, чем кажется
+                        </h2>
+
+                        <p>
+                            Вселенная полна удивительных явлений, которые продолжают менять наше представление о мире. Миллиарды галактик, далёкие звёздные системы и загадочные процессы скрывают ответы на вопросы, которые человечество задаёт себе уже тысячи лет.
+                        </p>
+
+                        <p>
+                            ASTRO — пространство, где сложная астрономия становится увлекательным путешествием.
+                        </p>
+
+                        <a class="btn secondary" href="#research" data-route="research" data-cta="about-research">
+                            Перейти к исследованиям
+                        </a>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- БЛОК 3. МАСШТАБ СИГНАЛА -->
+            <!-- Четыре информационные карточки с фактами о размерах и характеристиках Вселенной -->
+
+            <section class="section compact" id="scales">
+                <div class="shell">
+
+                    <!-- Заголовок и вводный текст блока -->
+                    <div class="section-heading">
+                        <div>
+                            <div class="eyebrow">
+                                Масштаб сигнала
+                            </div>
+
+                            <h2>
+                                Невероятные масштабы
+                            </h2>
+                        </div>
+
+                        <p>
+                            Четыре числа, которые помогают почувствовать размер пространства, в котором существует человечество.
+                        </p>
+                    </div>
+
+                    <!-- Карточки с астрономическими числами -->
+                    <div class="stats-grid">
+
+                        <article class="stat">
+                            <span class="stat-index">01 / ВРЕМЯ</span>
+                            <strong>13,8<br>млрд лет</strong>
+                            <span>Примерный возраст Вселенной.</span>
+                        </article>
+
+                        <article class="stat">
+                            <span class="stat-index">02 / МЛЕЧНЫЙ ПУТЬ</span>
+                            <strong>100–400<br>млрд звёзд</strong>
+                            <span>Примерное количество звёзд в нашей галактике.</span>
+                        </article>
+
+                        <article class="stat">
+                            <span class="stat-index">03 / ПРОСТРАНСТВО</span>
+                            <strong>Более 2<br>трлн галактик</strong>
+                            <span>Оценка количества галактик в наблюдаемой Вселенной.</span>
+                        </article>
+
+                        <article class="stat">
+                            <span class="stat-index">04 / ПРЕДЕЛ</span>
+                            <strong>300 000<br>км/с</strong>
+                            <span>Приблизительная скорость света в вакууме.</span>
+                        </article>
+
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- БЛОК 4. ОТКРЫТИЯ И НАБЛЮДЕНИЯ -->
+            <!-- Три карточки о современных исследованиях и изучении Вселенной -->
+
+            <section class="section discoveries" id="discoveries">
+                <div class="shell">
+
+                    <!-- Заголовок и описание раздела -->
+                    <div class="section-heading">
+                        <div>
+                            <div class="eyebrow">
+                                Пульс наблюдений
+                            </div>
+
+                            <h2>
+                                Вселенная открывает тайны — миры становятся реальней
+                            </h2>
+                        </div>
+
+                        <p>
+                            Каждое новое наблюдение приближает нас к пониманию устройства космоса.
+                        </p>
+                    </div>
+
+                    <!-- Карточки космических открытий -->
+                    <div class="news-grid">
+
+                        <article class="news-card one">
+                            <h3>
+                                Взгляд в раннюю Вселенную
+                            </h3>
+
+                            <p>
+                                Космический телескоп James Webb помогает наблюдать далёкие галактики и изучать ранние этапы развития Вселенной.
+                            </p>
+                        </article>
+
+                        <article class="news-card two">
+                            <h3>
+                                Миры за пределами Солнечной системы
+                            </h3>
+
+                            <p>
+                                Исследователи продолжают открывать экзопланеты, среди которых встречаются необычные миры с совершенно разными условиями.
+                            </p>
+                        </article>
+
+                        <article class="news-card three">
+                            <h3>
+                                Тайны звёздной эволюции
+                            </h3>
+
+                            <p>
+                                Наблюдения за звёздами помогают учёным лучше понять их рождение, развитие и превращение в необычные космические объекты.
+                            </p>
+                        </article>
+
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- БЛОК 5. ПРИЗЫВ К ДЕЙСТВИЮ -->
+            <!-- Отдельная акцентная секция с фоновым изображением и кнопкой перехода -->
+
+            <section class="section compact">
+                <div class="shell">
+
+                    <div class="cta-band">
+                        <div class="eyebrow">
+                            Следующая координата
+                        </div>
+
+                        <h2>
+                            Готов заглянуть дальше?
+                        </h2>
+
+                        <a class="btn" href="#research" data-route="research" data-cta="home-research">
+                            Исследовать Вселенную <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- БЛОК 6. ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ -->
+            <!-- Раскрывающиеся ответы о проекте и его разделах -->
+
+            <section class="section compact" id="faq">
+                <div class="shell">
+
+                    <!-- Заголовок и пояснение FAQ -->
+                    <div class="section-heading">
+                        <div>
+                            <div class="eyebrow">
+                                Навигация по сигналу
+                            </div>
+
+                            <h2>
+                                Частые вопросы
+                            </h2>
+                        </div>
+
+                        <p>
+                            Короткие ответы перед первым выходом за пределы известного.
+                        </p>
+                    </div>
+
+                    <!-- Список вопросов с раскрывающимися ответами -->
+                    <div class="faq-list">
+
+                        <details>
+                            <summary>Что такое ASTRO?</summary>
+                            <p>
+                                ASTRO — пространство, где сложная астрономия становится увлекательным путешествием по Вселенной.
+                            </p>
+                        </details>
+
+                        <details>
+                            <summary>Какие темы можно изучать на ASTRO?</summary>
+                            <p>
+                                На ASTRO можно изучать космические объекты, галактики, туманности, чёрные дыры, экзопланеты и историю освоения космоса.
+                            </p>
+                        </details>
+
+                        <details>
+                            <summary>Что находится в разделе «Объекты и исследования»?</summary>
+                            <p>
+                                В разделе собраны шесть загадочных объектов Вселенной и пять направлений, связанных с исследованиями космоса человеком.
+                            </p>
+                        </details>
+
+                        <details>
+                            <summary>Нужно ли регистрироваться для изучения материалов?</summary>
+                            <p>
+                                Нет, основные материалы ASTRO доступны без регистрации. Регистрация помогает начать собственное путешествие по Вселенной.
+                            </p>
+                        </details>
+
+                        <details>
+                            <summary>Подходит ли ASTRO новичкам?</summary>
+                            <p>
+                                Да. ASTRO объясняет сложные космические явления понятным языком и помогает постепенно расширять знания.
+                            </p>
+                        </details>
+
+                    </div>
+                </div>
+            </section>
+
+        </section>
+
+
+        <!-- ================================================== -->
+        <!-- СТРАНИЦА 2 — ОБЪЕКТЫ И ИССЛЕДОВАНИЯ -->
+        <!-- ================================================== -->
+
+        <section class="page" id="research" aria-label="Космические объекты и исследования">
+
+            <!-- БЛОК 1. ПЕРВЫЙ ЭКРАН СТРАНИЦЫ -->
+            <!-- Фоновое изображение, заголовок страницы и вводный текст -->
+
+            <section class="inner-hero">
+                <div class="inner-hero-content">
+
+                    <div class="eyebrow">
+                        Архив наблюдений / 02
+                    </div>
+
+                    <h1 class="gradient-text">
+                        За гранью видимого спектра
+                    </h1>
+
+                    <p>
+                        От загадочных космических объектов до великих открытий человечества — исследуй удивительный мир Вселенной.
+                    </p>
+
+                </div>
+            </section>
+
+
+            <!-- БЛОК 2. ВСТУПЛЕНИЕ К РАЗДЕЛУ КОСМИЧЕСКИХ ОБЪЕКТОВ -->
+            <!-- Заголовок и общий текст перед карточками объектов -->
+
+            <section class="section">
+                <div class="shell">
+
+                    <div class="object-intro">
+                        <div>
+                            <div class="eyebrow">
+                                Раздел 01
+                            </div>
+
+                            <h2>
+                                Неизведанные миры
+                            </h2>
+                        </div>
+
+                        <p>
+                            Космос состоит из объектов, масштабы и свойства которых трудно представить. Одни скрывают свет, другие излучают колоссальную энергию, а некоторые становятся местом рождения новых звёзд.
+                        </p>
+                    </div>
+
+
+                    <!-- БЛОК 3. КАРТОЧКИ КОСМИЧЕСКИХ ОБЪЕКТОВ -->
+                    <!-- Шесть карточек с описаниями, характеристиками и кнопками -->
+
+                    <div class="objects-grid">
+
+                        <!-- Карточка 1. Чёрные дыры -->
+                        <article class="object-card">
+                            <h3>Чёрные дыры</h3>
+
+                            <p>
+                                Области пространства-времени с настолько сильной гравитацией, что покинуть их не может даже свет.
+                            </p>
+
+                            <ul class="object-facts">
+                                <li>Обладают горизонтом событий.</li>
+                                <li>Могут возникать в результате эволюции массивных звёзд.</li>
+                                <li>Влияют на движение окружающего вещества.</li>
+                            </ul>
+
+                            <button class="btn small secondary detail-button" type="button" data-title="Чёрные дыры">
+                                Подробнее
+                            </button>
+                        </article>
+
+                        <!-- Карточка 2. Экзопланеты -->
+                        <article class="object-card">
+                            <h3>Экзопланеты</h3>
+
+                            <p>
+                                Планеты, которые вращаются вокруг звёзд за пределами нашей Солнечной системы.
+                            </p>
+
+                            <ul class="object-facts">
+                                <li>Могут быть каменистыми или газовыми.</li>
+                                <li>Отличаются размерами и температурой.</li>
+                                <li>Некоторые находятся в потенциально обитаемой зоне.</li>
+                            </ul>
+
+                            <button class="btn small secondary detail-button" type="button" data-title="Экзопланеты">
+                                Подробнее
+                            </button>
+                        </article>
+
+                        <!-- Карточка 3. Нейтронные звёзды -->
+                        <article class="object-card">
+                            <h3>Нейтронные звёзды</h3>
+
+                            <p>
+                                Чрезвычайно плотные остатки массивных звёзд, переживших взрыв сверхновой.
+                            </p>
+
+                            <ul class="object-facts">
+                                <li>Имеют невероятно высокую плотность.</li>
+                                <li>Могут очень быстро вращаться.</li>
+                                <li>Некоторые наблюдаются как пульсары.</li>
+                            </ul>
+
+                            <button class="btn small secondary detail-button" type="button" data-title="Нейтронные звёзды">
+                                Подробнее
+                            </button>
+                        </article>
+
+                        <!-- Карточка 4. Галактики -->
+                        <article class="object-card">
+                            <h3>Галактики</h3>
+
+                            <p>
+                                Гигантские системы из звёзд, газа, пыли и тёмной материи, объединённые гравитацией.
+                            </p>
+
+                            <ul class="object-facts">
+                                <li>Бывают спиральными, эллиптическими и неправильными.</li>
+                                <li>Содержат миллионы и миллиарды звёзд.</li>
+                                <li>Млечный Путь — дом Солнечной системы.</li>
+                            </ul>
+
+                            <button class="btn small secondary detail-button" type="button" data-title="Галактики">
+                                Подробнее
+                            </button>
+                        </article>
+
+                        <!-- Карточка 5. Туманности -->
+                        <article class="object-card">
+                            <h3>Туманности</h3>
+
+                            <p>
+                                Огромные облака газа и пыли, в которых могут рождаться звёзды или оставаться следы их гибели.
+                            </p>
+
+                            <ul class="object-facts">
+                                <li>Состоят преимущественно из газа и пыли.</li>
+                                <li>Могут иметь яркие и необычные формы.</li>
+                                <li>Становятся местом формирования новых звёзд.</li>
+                            </ul>
+
+                            <button class="btn small secondary detail-button" type="button" data-title="Туманности">
+                                Подробнее
+                            </button>
+                        </article>
+
+                        <!-- Карточка 6. Квазары -->
+                        <article class="object-card">
+                            <h3>Квазары</h3>
+
+                            <p>
+                                Чрезвычайно яркие активные ядра далёких галактик, питаемые веществом, падающим на сверхмассивные чёрные дыры.
+                            </p>
+
+                            <ul class="object-facts">
+                                <li>Могут превосходить по яркости целые галактики.</li>
+                                <li>Наблюдаются на огромных расстояниях.</li>
+                                <li>Помогают изучать раннюю Вселенную.</li>
+                            </ul>
+
+                            <button class="btn small secondary detail-button" type="button" data-title="Квазары">
+                                Подробнее
+                            </button>
+                        </article>
+
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- БЛОК 4. ИСТОРИЯ ИССЛЕДОВАНИЯ КОСМОСА -->
+            <!-- Вводный текст и временная линия из пяти научных и космических достижений -->
+
+            <section class="section timeline-section">
+                <div class="shell">
+
+                    <!-- Вступление к истории исследований -->
+                    <div class="timeline-intro">
+                        <div class="eyebrow">
+                            Раздел 02
+                        </div>
+
+                        <h2>
+                            Путь к звёздам
+                        </h2>
+
+                        <p>
+                            Человечество всегда стремилось выйти за пределы Земли. Благодаря смелым идеям, научным открытиям и развитию технологий космос постепенно перестал быть недосягаемой мечтой.
+                        </p>
+                    </div>
+
+                    <!-- Временная линия космических исследований -->
+                    <div class="timeline">
+
+                        <!-- Событие 1. Программа «Аполлон» -->
+                        <article class="timeline-item">
+                            <div class="timeline-media" role="img" aria-label="Астронавт и лунная поверхность"></div>
+
+                            <h3>Программа «Аполлон»</h3>
+
+                            <p>
+                                Программа NASA, благодаря которой люди впервые высадились на Луне. Она стала одним из важнейших достижений в истории космонавтики.
+                            </p>
+
+                            <button class="btn small secondary detail-button" type="button" data-title="Программа «Аполлон»">
+                                Узнать больше
+                            </button>
+                        </article>
+
+                        <!-- Событие 2. Миссии Voyager -->
+                        <article class="timeline-item">
+                            <div class="timeline-media" role="img" aria-label="Космический аппарат Voyager"></div>
+
+                            <h3>Миссии Voyager</h3>
+
+                            <p>
+                                Космические аппараты Voyager отправились исследовать внешние области Солнечной системы и передали уникальные данные о далёких планетах.
+                            </p>
+
+                            <button class="btn small secondary detail-button" type="button" data-title="Миссии Voyager">
+                                Узнать больше
+                            </button>
+                        </article>
+
+                        <!-- Событие 3. Телескоп James Webb -->
+                        <article class="timeline-item">
+                            <div class="timeline-media" role="img" aria-label="Космический телескоп James Webb"></div>
+
+                            <h3>Телескоп James Webb</h3>
+
+                            <p>
+                                Космический телескоп нового поколения, позволяющий наблюдать далёкие галактики, формирование звёзд и атмосферы экзопланет.
+                            </p>
+
+                            <button class="btn small secondary detail-button" type="button" data-title="Телескоп James Webb">
+                                Узнать больше
+                            </button>
+                        </article>
+
+                        <!-- Событие 4. Исследование Марса -->
+                        <article class="timeline-item">
+                            <div class="timeline-media" role="img" aria-label="Марсоход на поверхности Марса"></div>
+
+                            <h3>Исследование Марса</h3>
+
+                            <p>
+                                Марсоходы и орбитальные аппараты изучают поверхность Красной планеты, её климат, геологию и возможность существования древней жизни.
+                            </p>
+
+                            <button class="btn small secondary detail-button" type="button" data-title="Исследование Марса">
+                                Узнать больше
+                            </button>
+                        </article>
+
+                        <!-- Событие 5. Международная космическая станция -->
+                        <article class="timeline-item">
+                            <div class="timeline-media" role="img" aria-label="Международная космическая станция над Землёй"></div>
+
+                            <h3>Международная космическая станция</h3>
+
+                            <p>
+                                Орбитальная лаборатория, на которой учёные из разных стран проводят эксперименты и изучают влияние космической среды.
+                            </p>
+
+                            <button class="btn small secondary detail-button" type="button" data-title="Международная космическая станция">
+                                Узнать больше
+                            </button>
+                        </article>
+
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- БЛОК 5. ЗАВЕРШАЮЩИЙ ЭКРАН СТРАНИЦЫ -->
+            <!-- Финальный текст и переход к регистрации -->
+
+            <section class="section ending">
+                <div class="shell ending-content">
+
+                    <div class="eyebrow">
+                        Сигнал продолжается
+                    </div>
+
+                    <h2>
+                        Это только начало
+                    </h2>
+
+                    <p>
+                        Каждое открытие открывает новые вопросы. Возможно, самое удивительное ещё впереди.
+                    </p>
+
+                    <a class="btn" href="#register" data-route="register" data-cta="research-register">
+                        Стать частью ASTRO <span aria-hidden="true">↗</span>
+                    </a>
+
+                </div>
+            </section>
+
+        </section>
+
+
+        <!-- ================================================== -->
+        <!-- СТРАНИЦА 3 — РЕГИСТРАЦИЯ -->
+        <!-- ================================================== -->
+
+        <section class="page" id="register" aria-label="Регистрация">
+
+            <!-- БЛОК 1. ЭКРАН РЕГИСТРАЦИИ -->
+            <!-- Фоновое изображение, заголовок и краткое приглашение -->
+
+            <section class="register-page">
+                <div class="register-layout">
+
+                    <!-- Левая часть: заголовок и описание регистрации -->
+                    <div class="register-copy">
+
+                        <div class="eyebrow">
+                            Личный маршрут / 03
+                        </div>
+
+                        <h1 class="gradient-text">
+                            Стань частью ASTRO
+                        </h1>
+
+                        <p>
+                            Зарегистрируйся, чтобы начать собственное путешествие по Вселенной.
+                        </p>
+
+                        <div class="micro">
+                            Исследуй. Открывай. Восхищайся.
+                        </div>
+
+                    </div>
+
+
+                    <!-- БЛОК 2. ФОРМА РЕГИСТРАЦИИ -->
+                    <!-- Поля ввода имени, почты и пароля, проверка данных и сообщение об успехе -->
+
+                    <form class="form-panel" id="registerForm" novalidate>
+
+                        <h2>
+                            Создать профиль
+                        </h2>
+
+                        <!-- Поле ввода имени -->
+                        <div class="field">
+                            <label for="name">Имя</label>
+                            <input id="name" name="name" type="text" placeholder="Введите ваше имя" autocomplete="name" required>
+                            <span class="error">Введите ваше имя.</span>
+                        </div>
+
+                        <!-- Поле ввода электронной почты -->
+                        <div class="field">
+                            <label for="email">Электронная почта</label>
+                            <input id="email" name="email" type="email" placeholder="example@mail.com" autocomplete="email" required>
+                            <span class="error">Введите корректный адрес электронной почты.</span>
+                        </div>
+
+                        <!-- Поле создания пароля -->
+                        <div class="field">
+                            <label for="password">Пароль</label>
+                            <input id="password" name="password" type="password" placeholder="Придумайте пароль" autocomplete="new-password" required minlength="6">
+                            <span class="error">Пароль должен содержать не менее 6 символов.</span>
+                        </div>
+
+                        <!-- Поле повторного ввода пароля -->
+                        <div class="field">
+                            <label for="passwordConfirm">Повторите пароль</label>
+                            <input id="passwordConfirm" name="passwordConfirm" type="password" placeholder="Введите пароль ещё раз" autocomplete="new-password" required>
+                            <span class="error">Пароли должны совпадать.</span>
+                        </div>
+
+                        <!-- Кнопка отправки формы -->
+                        <button class="btn" type="submit">
+                            Зарегистрироваться<span aria-hidden="true">↗</span>
+                        </button>
+
+                        <!-- Сообщение об успешной регистрации -->
+                        <p class="form-status" id="formStatus" role="status">
+                            Регистрация завершена. Добро пожаловать в ASTRO.
+                        </p>
+
+                        <!-- Ссылка для пользователей, у которых уже есть аккаунт -->
+                        <p class="login-note">
+                            Уже есть аккаунт?<a href="#register">Войти</a>
+                        </p>
+
+                    </form>
+
+                </div>
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================================================== -->
+    <!-- ОБЩИЙ ЭЛЕМЕНТ САЙТА — ПОДВАЛ -->
+    <!-- ================================================== -->
+
+    <footer>
+        <div class="footer-inner">
+
+            <!-- Название проекта и год -->
+            <div class="footer-mark">
+                <span>ASTRO</span> / 2027
+            </div>
+
+            <!-- Завершающий слоган сайта -->
+            <p>
+                Исследуй. Открывай. Восхищайся.
+            </p>
+
+        </div>
+    </footer>
+
+
+    <!-- ================================================== -->
+    <!-- JAVASCRIPT — ЛОГИКА РАБОТЫ САЙТА -->
+    <!-- ================================================== -->
+
+        <!-- Подключение JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
